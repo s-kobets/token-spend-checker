@@ -1,0 +1,7 @@
+.env
+.agents
+.specify
+.opencode
+
+node_modules/
+results/

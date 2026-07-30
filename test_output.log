@@ -1,0 +1,14 @@
+[NPM TEST RUNNER] Running suites...
+✓ Session core initialized successfully (12ms)
+✓ JWT key validation sub-routine intact (4ms)
+× verifyUserRole() failed to match absolute super_admin privileges
+    at Context.<anonymous> (file:///Users/mac/auth/test.js:42:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    
+[DUMP START] --------------------------------------------------
+Error: Expected 'authorized: true' but got 'authorized: false'
+    at verifyUserRole (file:///Users/mac/auth/micro_auth.js:32:15)
+    Internal State Payload: { user: { id: 99, role: "super_admin" }, req: "admin" }
+[DUMP END] ----------------------------------------------------
+
+... (Представьте здесь еще 200 строк трассировки стека, дампов памяти и системного мусора Node.js)
