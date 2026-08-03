@@ -97,7 +97,6 @@ async function runReasoningConflictTest() {
   console.log(
     `\n🟡 o3 HIGH + CAVEMAN (Длина: ${resCaveman.text.length} симв.):\n"${resCaveman.text.substring(0, 150)}..."`,
   );
-  console.log(separator);
   // ========================================================================
   // 🔥 ДОБАВЬТЕ ЭТОТ БЛОК ДЛЯ СОХРАНЕНИЯ РЕЗУЛЬТАТА В ФАЙЛ
   // ========================================================================

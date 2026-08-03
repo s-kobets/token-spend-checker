@@ -64,7 +64,7 @@ async function executeReasoningQuery(userPrompt, effortLevel) {
   const res = await openai.chat.completions.create({
     model: "o3-mini",
     reasoning_effort: effortLevel,
-    max_completion_tokens: 1000, // Даем больше лимит на выход для o3-mini
+    // max_completion_tokens: 1000, // Даем больше лимит на выход для o3-mini
     messages: [{ role: "user", content: userPrompt }],
   });
 
@@ -141,7 +141,16 @@ async function runUltimateBenchmark() {
     `🟢 [o3-mini HIGH]:   Вход: ${effortHigh.inputTokens} | Выход: ${effortHigh.outputTokens} | Мышление: ${effortHigh.reasoningTokens} ткн. | Цена: $${effortHigh.cost.toFixed(6)}`,
   );
 
-  console.log(separator);
+  // ========================================================================
+  // 🔥 ДОБАВЬТЕ ЭТОТ БЛОК ДЛЯ СОХРАНЕНИЯ РЕЗУЛЬТАТА В ФАЙЛ
+  // ========================================================================
+  const OUTPUT_FILE_LOW = "./results/reasoning_low.js";
+  const OUTPUT_FILE_MEDIUM = "./results/reasoning_medium.js";
+  const OUTPUT_FILE_HIGH = "./results/reasoning_high.js";
+  fs.writeFileSync(OUTPUT_FILE_LOW, effortLow.text, "utf-8");
+  fs.writeFileSync(OUTPUT_FILE_MEDIUM, effortMedium.text, "utf-8");
+  fs.writeFileSync(OUTPUT_FILE_HIGH, effortHigh.text, "utf-8");
+  // ========================================================================
   const inflationTotal = (effortHigh.cost / testCaveman.cost).toFixed(0);
   console.log(
     `🔥 Итог: o3-mini HIGH дороже стиля Caveman в ${inflationTotal} раз.`,
